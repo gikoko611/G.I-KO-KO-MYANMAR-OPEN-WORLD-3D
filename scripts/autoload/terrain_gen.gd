@@ -134,6 +134,16 @@ func road_dist(x, z):
 			best = d
 	return best
 
+func _near_paddies(x, z):
+	var px = x + 60.0
+	var pz = z + 95.0
+	return sqrt(px * px + pz * pz) < 36.0
+
+func _in_forest(x, z):
+	var fx = x - 60.0
+	var fz = z + 140.0
+	return sqrt(fx * fx + fz * fz) < 60.0
+
 func color_at(x, z, h):
 	var n = n_color.get_noise_2d(x, z)
 	var c = Color(0.36 + n * 0.08, 0.5 + n * 0.06, 0.22)
@@ -143,17 +153,47 @@ func color_at(x, z, h):
 		c = Color(0.76, 0.7, 0.5)
 	if h > 22.0:
 		c = Color(0.55 + n * 0.1, 0.55 + n * 0.1, 0.58)
-	var fx = x - 60.0
-	var fz = z + 140.0
-	if sqrt(fx * fx + fz * fz) < 60.0 and h > WATER_Y:
+	if _in_forest(x, z) and h > WATER_Y:
 		c = c.darkened(0.18)
-	var px = x + 60.0
-	var pz = z + 95.0
-	if sqrt(px * px + pz * pz) < 36.0:
+	if _near_paddies(x, z):
 		c = Color(0.55, 0.6, 0.3)
 	if road_dist(x, z) < 4.5:
 		c = Color(0.52, 0.45, 0.35)
 	return c
+
+# UV2 carries four atlas weights: grass, laterite, mud and sand. The shader
+# derives the fifth road/rock weight from the remaining amount. Transitions are
+# deliberately broad because the terrain grid is only 12 x 12 per chunk.
+func texture_weights(x, z, h):
+	var grass = 1.0
+	var laterite = clamp((road_dist(x, z) - 4.0) / 4.0, 0.0, 1.0)
+	laterite = 1.0 - laterite
+	var shore = clamp(1.0 - abs(h - WATER_Y) / 1.15, 0.0, 1.0)
+	var mud = 0.0
+	if _near_paddies(x, z):
+		mud = 0.82
+	elif _in_forest(x, z):
+		mud = 0.34
+	var rock = clamp((h - 17.0) / 8.0, 0.0, 1.0)
+	# Laterite is also the fifth fallback for steep/high terrain in the shader.
+	var road_rock = max(laterite, rock)
+	grass *= (1.0 - shore) * (1.0 - mud) * (1.0 - road_rock)
+	mud *= (1.0 - shore) * (1.0 - road_rock)
+	shore *= (1.0 - road_rock)
+	var total = grass + mud + shore + road_rock
+	if total < 0.001:
+		grass = 1.0
+		total = 1.0
+	grass /= total
+	mud /= total
+	shore /= total
+	road_rock /= total
+	# Laterite uses G. The implicit fifth channel is reserved for rock/road.
+	var laterite_weight = road_rock if h < 17.0 else 0.0
+	var implicit_rock = road_rock - laterite_weight
+	# Subtract implicit rock from explicit channels by keeping their sum < 1.
+	var scale = 1.0 - implicit_rock
+	return Vector2(grass * scale, laterite_weight + mud * scale) if false else Color(grass * scale, laterite_weight, mud * scale, shore * scale)
 
 func is_water(x, z):
 	return height(x, z) < WATER_Y - 0.05

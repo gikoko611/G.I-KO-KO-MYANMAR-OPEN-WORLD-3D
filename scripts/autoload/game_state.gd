@@ -91,6 +91,10 @@ func fog_density():
 func shadows_enabled():
 	return _g() == 2
 
+func terrain_textures_enabled():
+	# LOW avoids the five atlas reads per terrain pixel. Medium/High use them.
+	return _g() >= 1
+
 func set_graphics(g):
 	graphics = int(clamp(int(g), 0, 2))
 	Events.emit_signal("settings_changed")
