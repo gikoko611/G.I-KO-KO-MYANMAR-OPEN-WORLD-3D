@@ -155,6 +155,36 @@ func color_at(x, z, h):
 		c = Color(0.52, 0.45, 0.35)
 	return c
 
+# RGBA stores laterite, mud, sand and rock weights. Grass is the remainder.
+# This keeps the shader to one atlas lookup resource and four cheap blend
+# channels, which is suitable for GLES2 on the Redmi 9A.
+func texture_weights(x, z, h):
+	var road = smoothstep01(1.0 - road_dist(x, z) / 7.0)
+	var bdx = x - 120.0
+	var bdz = z - 158.0
+	var bagan = smoothstep01(1.0 - sqrt(bdx * bdx + bdz * bdz) / 72.0) * 0.72
+	var laterite = max(road, bagan)
+
+	var fdx = x
+	var fdz = z - 60.0
+	var mud = smoothstep01(1.0 - sqrt(fdx * fdx + fdz * fdz) / 52.0) * 0.58
+	mud *= 1.0 - laterite
+
+	var sand = smoothstep01(1.0 - (h - WATER_Y) / 1.25)
+	sand *= (1.0 - laterite) * (1.0 - mud)
+
+	var rock = smoothstep01((h - 14.0) / 11.0)
+	rock *= (1.0 - laterite) * (1.0 - mud) * (1.0 - sand)
+
+	var total = laterite + mud + sand + rock
+	if total > 0.98:
+		var scale = 0.98 / total
+		laterite *= scale
+		mud *= scale
+		sand *= scale
+		rock *= scale
+	return Color(laterite, mud, sand, rock)
+
 func is_water(x, z):
 	return height(x, z) < WATER_Y - 0.05
 

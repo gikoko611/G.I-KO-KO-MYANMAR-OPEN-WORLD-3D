@@ -25,12 +25,19 @@ This file tracks the V2 PRO master prompt against what is actually in the source
 - Legacy single save migrates through slot 1.
 - Current slot is used by manual save, 90-second autosave and Save & Quit.
 
+### Batch 4: CC0 visual asset foundation
+
+- Five-surface terrain atlas on MEDIUM/HIGH; LOW retains cheap vertex colours.
+- World-space terrain blending for grass, laterite, mud, sand and rock.
+- CC0 bark on streamed trunks and weathered planks on placeable building walls.
+- Reproducible offline-at-runtime asset pipeline, credits and APK asset/size checks.
+
 ## Status against the master prompt
 
 | Prompt section | Status | Notes |
 |---|---|---|
 | 2. Godot 3.5.2 / GLES2 / ARMv7 export | Done in CI | CI exports armeabi-v7a and checks the APK payload. Phone installation still needs testing |
-| 3. Regions | Partial | One river valley exists. Yangon urban, Bagan temple plains and Shan highlands are not built yet |
+| 3. Regions | Partial | One river valley exists. Yangon urban, full Bagan temple plains and Shan highlands are not built yet |
 | 4. Player | Partial | Walk, run, jump, swim, crouch and first/third-person toggle exist. Touch/device test still required |
 | 5. Farming (12 crops) | Done in source | Needs on-device balance test |
 | 6. Survival | Done in source | Health, stamina, hunger, thirst, food, water and sleep exist |
@@ -41,15 +48,15 @@ This file tracks the V2 PRO master prompt against what is actually in the source
 | 12. UI | Partial | Branded theme and touch controls exist. Myanmar text is not shipped yet |
 | 13. Save/load | Done in source | Three slots, atomic writes, backups and legacy slot-1 migration |
 | 15. Audio | Placeholder | Audio is procedural synth; recorded Myanmar ambience is not present |
-| 16. Optimisation | Partial | Chunk streaming, MultiMesh scatter and presets exist. Redmi 9A profiling is still required |
-| Art | Placeholder | Visuals are procedural low-poly placeholders, not final AAA assets |
+| 16. Optimisation | Partial | Chunk streaming, MultiMesh scatter, LOW fallback and presets exist. Redmi 9A profiling is still required |
+| Art | Partial | CC0 terrain/bark/plank textures are integrated; models and audio remain procedural placeholders |
 
 ## Next implementation batches
 
-1. Batch 4: Bagan-inspired temple plains as streamed world content.
-2. Batch 5: tractor and dedicated fishing boat.
-3. Batch 6: Shan-inspired highlands.
-4. Batch 7: Yangon-inspired urban district.
+1. Batch 5: Bagan-inspired temple plains as streamed world content.
+2. Batch 6: tractor and dedicated fishing boat.
+3. Batch 7: Shan-inspired highlands.
+4. Batch 8: Yangon-inspired urban district.
 5. Profile on the Redmi 9A after every batch and reduce the next batch if memory or frame time exceeds budget.
 
 ## Required phone test
@@ -57,5 +64,6 @@ This file tracks the V2 PRO master prompt against what is actually in the source
 1. Download the latest successful feature-branch APK artifact.
 2. Install it on Xiaomi Redmi 9A without uninstalling the previous build.
 3. Test splash, LOW default, three save slots, touch controls, first/third person and crouch.
-4. Play for 15 minutes while moving between chunks and record crashes, visible stutter and approximate FPS.
-5. Report the failing action and selected slot if a save does not restore correctly.
+4. Compare LOW and MEDIUM while crossing at least eight terrain chunks for 15 minutes each.
+5. Record crashes, visible stutter, approximate FPS, APK size and whether Android kills the app.
+6. Report the failing action and selected slot if a save does not restore correctly.
