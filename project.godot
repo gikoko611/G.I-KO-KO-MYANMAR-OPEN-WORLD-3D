@@ -17,6 +17,7 @@ config/version="1.0.0"
 
 Events="*res://scripts/autoload/events.gd"
 ItemDB="*res://scripts/autoload/item_db.gd"
+AssetLib="*res://scripts/autoload/asset_lib.gd"
 TerrainGen="*res://scripts/autoload/terrain_gen.gd"
 Props="*res://scripts/autoload/props.gd"
 AudioSynth="*res://scripts/autoload/audio_synth.gd"
