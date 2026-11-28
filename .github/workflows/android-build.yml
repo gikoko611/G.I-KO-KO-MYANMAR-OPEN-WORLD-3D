@@ -23,12 +23,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install image tooling and prepare pinned CC0 assets
+      - name: Set up Python for asset tooling
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prepare pinned CC0 assets
         run: |
-          python3 -m pip install --disable-pip-version-check Pillow==11.1.0
-          python3 tools/fetch_assets.py
-          python3 tools/build_texture_atlas.py
-          python3 tools/fetch_assets.py --verify-only
+          set -euxo pipefail
+          python -m pip install --disable-pip-version-check "Pillow>=10,<12"
+          python tools/fetch_assets.py
+          python tools/build_texture_atlas.py
+          python tools/fetch_assets.py --verify-only
           test -s assets/textures/generated/terrain_atlas.png
           du -h assets/textures/generated/terrain_atlas.png assets/textures/terrain/*.jpg assets/textures/props/*.jpg
 
@@ -99,6 +105,7 @@ jobs:
           fi
           unzip -l build/GiKoKoMyanmarOpenWorld3D.apk | grep -q "terrain_atlas.png"
           apk_bytes=$(stat -c%s build/GiKoKoMyanmarOpenWorld3D.apk)
+          echo "APK size: $apk_bytes bytes"
           if [ "$apk_bytes" -gt 104857600 ]; then
             echo "APK exceeds the 100 MiB Redmi 9A budget"
             exit 1
