@@ -1,14 +1,17 @@
 extends Control
 # Main menu with three save slots. New Game chooses an empty/overwrite slot;
-# Continue loads a selected occupied slot. All controls are touch sized.
+# Continue loads a selected occupied slot. Used slots require a final explicit
+# confirmation before any save file is deleted.
 
 const UiStyle = preload("res://scripts/ui/ui_theme.gd")
 
 var story_box = null
 var about_box = null
 var slot_box = null
+var overwrite_dialog = null
 var slot_mode = "load"
 var selected_slot = 1
+var pending_story = ""
 var _fonts = {}
 
 func _ready():
@@ -40,6 +43,24 @@ func _ready():
 	about_box.visible = false
 	add_child(about_box)
 	_build_about()
+	_build_overwrite_dialog()
+
+func _build_overwrite_dialog():
+	overwrite_dialog = ConfirmationDialog.new()
+	overwrite_dialog.window_title = "Replace saved game?"
+	overwrite_dialog.dialog_text = "This save slot already contains a game. This cannot be undone."
+	overwrite_dialog.dialog_autowrap = true
+	overwrite_dialog.rect_min_size = Vector2(540, 240)
+	add_child(overwrite_dialog)
+	var ok = overwrite_dialog.get_ok()
+	ok.text = "Overwrite and Start"
+	ok.rect_min_size = Vector2(220, 56)
+	UiStyle.style_button(ok)
+	var cancel = overwrite_dialog.get_cancel()
+	cancel.text = "Keep Save"
+	cancel.rect_min_size = Vector2(180, 56)
+	UiStyle.style_button(cancel)
+	overwrite_dialog.connect("confirmed", self, "_confirm_overwrite")
 
 func _font(size):
 	if _fonts.has(size):
@@ -127,15 +148,13 @@ func _build_slot_picker():
 		vb.add_child(b)
 		b.connect("pressed", self, "_slot_chosen", [slot])
 	var note = Label.new()
-	# This text must match _pick_story(): the old save in a used slot is
-	# deleted at the moment the story is chosen, not later.
-	note.text = ("WARNING: a used slot is erased as soon as you pick your story. Empty slots are safe." if slot_mode == "new" else "Each slot keeps an automatic backup if its newest file is damaged.")
+	note.text = ("Used slots require confirmation before they are replaced. Going Back keeps every save untouched." if slot_mode == "new" else "Each slot keeps an automatic backup if its newest file is damaged.")
 	note.autowrap = true
 	note.rect_min_size = Vector2(520, 44)
 	var nf = _font(14)
 	if nf != null:
 		note.add_font_override("font", nf)
-	note.add_color_override("font_color", (UiStyle.RED if slot_mode == "new" else Color(0.8, 0.8, 0.75)))
+	note.add_color_override("font_color", (UiStyle.GOLD if slot_mode == "new" else Color(0.8, 0.8, 0.75)))
 	vb.add_child(note)
 	var back = _panel_button("Back")
 	back.rect_min_size = Vector2(520, 54)
@@ -152,8 +171,7 @@ func _slot_chosen(slot):
 		GameState.pending_new_game = false
 		get_tree().change_scene("res://scenes/main.tscn")
 	else:
-		# Nothing is changed on disk yet; the slot is only committed in
-		# _pick_story() so Back leaves every save untouched.
+		# Nothing on disk changes while choosing a story.
 		_build_story_picker()
 		slot_box.visible = false
 		story_box.visible = true
@@ -175,7 +193,7 @@ func _build_story_picker():
 	var desc = Label.new()
 	desc.text = "Your choice sets your starting bonus. The world is the same - your path is yours."
 	if SaveMgr.has_save(selected_slot):
-		desc.text += " Choosing a story now erases the game saved in slot " + str(selected_slot) + "."
+		desc.text += " You will be asked to confirm before the saved game in slot " + str(selected_slot) + " is replaced."
 	var df = _font(15)
 	if df != null:
 		desc.add_font_override("font", df)
@@ -208,16 +226,33 @@ func _build_story_picker():
 	cancel.connect("pressed", self, "_close_story")
 
 func _pick_story(sid):
+	pending_story = str(sid)
+	if SaveMgr.has_save(selected_slot):
+		AudioSynth.play("click")
+		overwrite_dialog.dialog_text = "Slot " + str(selected_slot) + " already contains a saved game. Overwrite it and start " + str(ItemDB.STORIES[pending_story]["name"]) + "? This cannot be undone."
+		overwrite_dialog.popup_centered(Vector2(540, 240))
+		return
+	_start_new_game(pending_story)
+
+func _confirm_overwrite():
+	if pending_story == "":
+		return
+	_start_new_game(pending_story)
+
+func _start_new_game(sid):
 	AudioSynth.play("accept")
 	SaveMgr.set_current_slot(selected_slot)
-	SaveMgr.delete_save(selected_slot)
+	if SaveMgr.has_save(selected_slot):
+		SaveMgr.delete_save(selected_slot)
 	SaveMgr.save_settings()
 	GameState.story_choice = sid
 	GameState.pending_new_game = true
 	GameState.pending_load = false
+	pending_story = ""
 	get_tree().change_scene("res://scenes/main.tscn")
 
 func _close_story():
+	pending_story = ""
 	story_box.visible = false
 	_open_slots("new")
 
