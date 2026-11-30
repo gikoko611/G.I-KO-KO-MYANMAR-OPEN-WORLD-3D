@@ -1,12 +1,13 @@
 extends Spatial
-# A lightweight streamed landmark. It emits discovery events when the player
-# reaches it and can optionally provide drinking water at the Shan lake.
+# A lightweight streamed landmark. Discovery itself (notification, XP and
+# kyat reward) is handled once by world._check_discoveries through
+# ItemDB.LOCATIONS, so this node only provides the interaction prompt and,
+# at the Shan lake, drinking water.
 
 var landmark_id = ""
 var title = ""
 var discover_radius = 24.0
 var can_drink = false
-var discovered = false
 
 func setup(id, display_name, radius=24.0, drinkable=false):
 	landmark_id = id
@@ -16,19 +17,6 @@ func setup(id, display_name, radius=24.0, drinkable=false):
 
 func _ready():
 	add_to_group("interactable")
-
-func _process(_delta):
-	if discovered:
-		return
-	var players = get_tree().get_nodes_in_group("player")
-	if players.size() == 0:
-		return
-	if global_transform.origin.distance_to(players[0].global_transform.origin) <= discover_radius:
-		discovered = true
-		GameState.discovered[landmark_id] = true
-		Events.emit_signal("location_discovered", landmark_id)
-		Events.emit_signal("notify", "Location Discovered", title)
-		AudioSynth.play("success")
 
 func get_prompt(player=null):
 	return title

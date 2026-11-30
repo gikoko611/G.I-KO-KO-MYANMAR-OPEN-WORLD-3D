@@ -39,20 +39,6 @@ func _load_region(region_id):
 	call(REGIONS[region_id]["builder"], root)
 	loaded[region_id] = root
 
-func _mesh(parent, mesh, material, pos, rot_y=0.0, scale=Vector3.ONE):
-	var node = MeshInstance.new()
-	node.mesh = mesh
-	node.material_override = material
-	node.translation = Vector3(pos.x, TerrainGen.height(pos.x, pos.y), pos.y)
-	node.rotation.y = rot_y
-	node.scale = scale
-	parent.add_child(node)
-	return node
-
-func _box(parent, pos, size, color, rot_y=0.0):
-	var y = TerrainGen.height(pos.x, pos.y)
-	return _mesh(parent, Props.box_mesh(size.x, size.y, size.z), Props.mat(color), Vector2(pos.x, pos.y), rot_y, Vector3.ONE).set_translation(Vector3(pos.x, y + size.y * 0.5, pos.y))
-
 func _landmark(parent, id, name, pos, visual, radius=24.0, drinkable=false):
 	var marker = LandmarkScript.new()
 	marker.setup(id, name, radius, drinkable)
@@ -100,8 +86,8 @@ func _build_yangon(root):
 	_landmark(root, "yangon_market", "Yangon Riverside Market", Vector2(-300, 225), Props.stall(Color(0.83, 0.68, 0.2)), 38.0)
 	var shwedagon = Props.pagoda()
 	shwedagon.scale = Vector3(2.4, 2.4, 2.4)
-	_landmark(root, "yangon_pagoda", "Shwedagon-inspired Great Pagoda", Vector2(-300, 300), shwedagon, 36.0)
-	# Two orthogonal streets, sidewalks, compact shop rows and market stalls.
+	_landmark(root, "yangon_pagoda", "Great Pagoda of Yangon", Vector2(-300, 300), shwedagon, 36.0)
+	# Two orthogonal streets, compact shop rows and market stalls.
 	for p in [Vector2(-300, 180), Vector2(-300, 210), Vector2(-300, 240), Vector2(-300, 270), Vector2(-345, 225), Vector2(-315, 225), Vector2(-285, 225), Vector2(-255, 225)]:
 		var road = Props.road_slab(28.0, 8.0, Color(0.16, 0.17, 0.18))
 		road.translation = Vector3(p.x, TerrainGen.height(p.x, p.y) + 0.03, p.y)
