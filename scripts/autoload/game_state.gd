@@ -91,6 +91,11 @@ func fog_density():
 func shadows_enabled():
 	return _g() == 2
 
+func terrain_textures_enabled():
+	# LOW keeps the original vertex-colour terrain. MEDIUM/HIGH use the
+	# five-surface atlas, avoiding extra texture samples on the weakest preset.
+	return _g() >= 1
+
 func set_graphics(g):
 	graphics = int(clamp(int(g), 0, 2))
 	Events.emit_signal("settings_changed")

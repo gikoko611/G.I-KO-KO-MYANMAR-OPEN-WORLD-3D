@@ -1,5 +1,5 @@
 extends Reference
-# Mission database: 85+ missions across story, side quests, farm, delivery,
+# Mission database: 90+ missions across story, side quests, farm, delivery,
 # errands, vehicles, survival, fishing, animals, races, dailies, weeklies,
 # world events, achievements and special challenges.
 #
@@ -16,7 +16,13 @@ const DEFS = {
 	"MS5": {"title": "Water from the River", "desc": "Water 5 planted plots. The Ayeyarwady never sleeps.", "cat": "main", "giver": "", "marker": [0, 66], "objectives": [{"type": "plot_watered", "amount": 5}], "rewards": {"money": 200, "xp": 30}, "next": "MS6"},
 	"MS6": {"title": "The First Harvest", "desc": "Harvest 5 ripe rice crops.", "cat": "main", "giver": "", "marker": [0, 66], "objectives": [{"type": "crop_harvested", "target": "rice", "amount": 5}], "rewards": {"money": 250, "xp": 40, "items": {"curry": 2}}, "next": "MS7"},
 	"MS7": {"title": "Market Day", "desc": "Sell crops 3 times at the town market stalls.", "cat": "main", "giver": "", "marker": [160, 40], "objectives": [{"type": "crop_sold", "amount": 3}], "rewards": {"money": 300, "xp": 50}, "next": "MS8"},
-	"MS8": {"title": "The Village Honors You", "desc": "Your name spreads through the valley. Reach level 5.", "cat": "main", "giver": "u_ba", "marker": [0, 60], "objectives": [{"type": "level_up", "amount": 5}], "rewards": {"money": 1000, "xp": 100}, "next": ""},
+	"MS8": {"title": "The Village Honors You", "desc": "Your name spreads through the valley. Reach level 5.", "cat": "main", "giver": "u_ba", "marker": [0, 60], "objectives": [{"type": "level_up", "amount": 5}], "rewards": {"money": 1000, "xp": 100}, "next": "RG1"},
+	# ---------------- regions (unlock the wider map) ----------------
+	"RG1": {"title": "Road to Bagan", "desc": "Follow the eastern road past the market town to the temple plains of Bagan.", "cat": "main", "giver": "sayadaw", "marker": [280, 30], "objectives": [{"type": "location_discovered", "target": "bagan_temples"}], "rewards": {"money": 400, "xp": 60}, "next": "RG2"},
+	"RG2": {"title": "Golden Spire", "desc": "Find the gold pagoda on the edge of the Bagan plains.", "cat": "main", "giver": "", "marker": [320, 6], "objectives": [{"type": "location_discovered", "target": "bagan_gold_pagoda"}], "rewards": {"money": 300, "xp": 50}, "next": "RG3"},
+	"RG3": {"title": "Into the Highlands", "desc": "Climb the mountain road from the Golden Hill Pagoda to the Shan hillside village.", "cat": "main", "giver": "", "marker": [245, 300], "objectives": [{"type": "location_discovered", "target": "shan_village"}], "rewards": {"money": 500, "xp": 80}, "next": "RG4"},
+	"RG4": {"title": "Mountain Water", "desc": "Walk down to the Shan Mountain Lake and drink at the lakeside shrine.", "cat": "main", "giver": "", "marker": [168, 335], "objectives": [{"type": "location_discovered", "target": "shan_lake"}, {"type": "player_drank", "amount": 1}], "rewards": {"money": 300, "xp": 50}, "next": "RG5"},
+	"RG5": {"title": "City Lights", "desc": "Take the long western road from Myaing Village to Yangon and visit the riverside market.", "cat": "main", "giver": "", "marker": [-300, 225], "objectives": [{"type": "location_discovered", "target": "yangon_market"}], "rewards": {"money": 600, "xp": 100}, "next": ""},
 	# ---------------- side quests ----------------
 	"S1": {"title": "The Lost Duckling", "desc": "A fisher's duckling wandered off near Inle Lake. Find it and pick it up gently.", "cat": "side", "giver": "lin", "marker": [-160, -100], "objectives": [{"type": "generic", "target": "duckling", "amount": 1}], "rewards": {"money": 200, "xp": 30, "items": {"water_bottle": 3}}},
 	"S2": {"title": "A Gift for the Monk", "desc": "Deliver 5 rice to the Sayadaw at the Golden Hill Pagoda.", "cat": "side", "giver": "sayadaw", "marker": [120, 155], "objectives": [{"type": "item_delivered", "target": "rice", "amount": 5}], "rewards": {"money": 300, "xp": 40}},
@@ -24,6 +30,7 @@ const DEFS = {
 	"S4": {"title": "Night Watch", "desc": "Villagers worry about spirits after dark. Stay outside near the village from 22:00 for a full minute.", "cat": "side", "giver": "", "marker": [-110, 30], "objectives": [{"type": "generic", "target": "night_out", "amount": 1}], "rewards": {"money": 250, "xp": 40}},
 	"S5": {"title": "Cool and Clear", "desc": "Drink from the village well 3 times.", "cat": "side", "giver": "", "marker": [-96, 34], "objectives": [{"type": "player_drank", "amount": 3}], "rewards": {"money": 100, "xp": 15}},
 	"S6": {"title": "A Friend in Need", "desc": "Buy any animal from U Phyu in town.", "cat": "side", "giver": "u_phyu", "marker": [163, 33], "objectives": [{"type": "animal_bought", "amount": 1}], "rewards": {"money": 200, "xp": 30}},
+	"S7": {"title": "Pilgrim's Road", "desc": "Visit the Great Pagoda of Yangon, north of the city market.", "cat": "side", "giver": "sayadaw", "marker": [-300, 300], "objectives": [{"type": "location_discovered", "target": "yangon_pagoda"}], "rewards": {"money": 400, "xp": 60}},
 	# ---------------- farm ----------------
 	"F1": {"title": "Peanut Butter Days", "desc": "Harvest 8 peanut crops.", "cat": "farm", "giver": "ko_tin", "marker": [0, 66], "objectives": [{"type": "crop_harvested", "target": "peanut", "amount": 8}], "rewards": {"money": 200, "xp": 30}},
 	"F2": {"title": "Corn Rows", "desc": "Harvest 8 corn crops.", "cat": "farm", "giver": "ko_tin", "marker": [0, 66], "objectives": [{"type": "crop_harvested", "target": "corn", "amount": 8}], "rewards": {"money": 250, "xp": 30}},
@@ -42,7 +49,7 @@ const DEFS = {
 	"E2": {"title": "The Monk's Blessing", "desc": "Talk to the Sayadaw 3 times.", "cat": "errand", "giver": "", "marker": [120, 155], "objectives": [{"type": "npc_talked", "target": "sayadaw", "amount": 3}], "rewards": {"money": 150, "xp": 25}},
 	"E3": {"title": "Roads of the Valley", "desc": "Discover 4 locations.", "cat": "errand", "giver": "", "marker": [0, 0], "objectives": [{"type": "location_discovered", "amount": 4}], "rewards": {"money": 200, "xp": 30}},
 	"E4": {"title": "Weather Report", "desc": "Experience 3 weather changes.", "cat": "errand", "giver": "", "marker": [0, 0], "objectives": [{"type": "weather_changed", "amount": 3}], "rewards": {"money": 100, "xp": 15}},
-	"E5": {"title": "Full Circle", "desc": "Discover all 12 locations of the valley.", "cat": "errand", "giver": "", "marker": [0, 0], "objectives": [{"type": "location_discovered", "amount": 12}], "rewards": {"money": 800, "xp": 80}},
+	"E5": {"title": "Full Circle", "desc": "Discover 12 locations across the land.", "cat": "errand", "giver": "", "marker": [0, 0], "objectives": [{"type": "location_discovered", "amount": 12}], "rewards": {"money": 800, "xp": 80}},
 	# ---------------- vehicles ----------------
 	"V1": {"title": "Two Wheels", "desc": "Buy a bicycle from Ko Zaw.", "cat": "vehicle", "giver": "ko_zaw", "marker": [155, 34], "objectives": [{"type": "vehicle_bought", "target": "bicycle"}], "rewards": {"money": 100, "xp": 20}},
 	"V2": {"title": "Need for Speed", "desc": "Buy a motorcycle.", "cat": "vehicle", "giver": "ko_zaw", "marker": [155, 34], "objectives": [{"type": "vehicle_bought", "target": "motorcycle"}], "rewards": {"money": 200, "xp": 30}},

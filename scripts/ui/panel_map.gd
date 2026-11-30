@@ -2,7 +2,7 @@ extends "res://scripts/ui/panel_base.gd"
 # World map panel: cached terrain image with location and player markers.
 
 var map_rect = Rect2(0, 0, 520, 520)
-var world_size = 680.0
+var world_size = 960.0
 var tex = null
 var center_label = null
 
@@ -13,7 +13,7 @@ func _ready():
 	var vb = VBoxContainer.new()
 	add_child(vb)
 	vb.set_anchors_preset(Control.PRESET_WIDE)
-	vb.add_child(ui_title("Map of the Valley"))
+	vb.add_child(ui_title("Map of Myanmar"))
 	var mp = Control.new()
 	mp.name = "MapDraw"
 	mp.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -48,6 +48,8 @@ func _build_texture():
 					c = Color(0.25, 0.35, 0.16)
 				else:
 					c = Color(0.45, 0.42, 0.38)
+				if TerrainGen.region_id(wx, wz) == "bagan" and h < 12.0:
+					c = Color(0.6, 0.4, 0.22)
 			img.set_pixel(px, py, c)
 	img.unlock()
 	var upscaled = Image.new()
@@ -86,8 +88,8 @@ func _draw_map():
 		mp.draw_circle(p, 4.5, Color(0.95, 0.85, 0.4))
 		mp.draw_string(ui_font(13), p + Vector2(8, -4), str(loc["name"]))
 	var marker = Missions.tracked_marker()
-	if marker != Vector3.ZERO:
-		var mp2 = _map_pos(marker.x, marker.z)
+	if marker != null:
+		var mp2 = _map_pos(marker.x, marker.y)
 		mp.draw_circle(mp2, 8.0, Color(0.9, 0.3, 0.2))
 	var ps = get_tree().get_nodes_in_group("player")
 	if ps.size() > 0:

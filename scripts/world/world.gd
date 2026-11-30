@@ -15,10 +15,13 @@ const EggScript = preload("res://scripts/world/egg_pickup.gd")
 const DucklingScript = preload("res://scripts/world/duckling.gd")
 const RaceStartScript = preload("res://scripts/world/race_start.gd")
 const WellScript = preload("res://scripts/world/well.gd")
+const RegionStreamScript = preload("res://scripts/world/region_stream.gd")
 
 const DAY_LENGTH = 720.0
-const CHUNK_MIN = -7
-const CHUNK_MAX = 6
+# -10..9 chunks of 48 m = world spans -480..480 on both axes. Chunks are
+# still only built around the player, so a larger range costs no extra RAM.
+const CHUNK_MIN = -10
+const CHUNK_MAX = 9
 
 var env = null
 var sun = null
@@ -33,6 +36,7 @@ var beacon_node = null
 var trader_npc = null
 var boar = null
 var duckling = null
+var region_stream = null
 var animals = []
 var buildings = []
 var vehicles = []
@@ -61,6 +65,9 @@ func _ready():
 	add_to_group("world")
 	_setup_environment()
 	_setup_layout()
+	region_stream = RegionStreamScript.new()
+	region_stream.name = "RegionStream"
+	add_child(region_stream)
 	Events.connect("vehicle_bought", self, "_on_vehicle_bought")
 	Events.connect("animal_bought", self, "_on_animal_bought")
 	Events.connect("settings_changed", self, "_on_settings_changed")
@@ -103,11 +110,11 @@ func _setup_environment():
 	sky.ground_bottom_color = Color(0.2, 0.25, 0.2)
 	sky.ground_horizon_color = Color(0.5, 0.55, 0.45)
 	sky.ground_curve = 0.05
-	sky.sun_curve_size = 0.08
+	sky.sun_curve = 0.08
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.background_sky = sky
+	env.ambient_light_sky_contribution = 1.0
 	env.ambient_light_energy = 0.7
 	env.fog_enabled = true
 	env.fog_depth_begin = 35.0
@@ -120,7 +127,7 @@ func _setup_environment():
 	sun.shadow_enabled = GameState.shadows_enabled()
 	add_child(sun)
 	water_plane = MeshInstance.new()
-	water_plane.mesh = Props.plane_mesh(680, 680)
+	water_plane.mesh = Props.plane_mesh(960, 960)
 	water_plane.material_override = Props.tmat(Color(0.12, 0.35, 0.5), 0.55)
 	water_plane.translation = Vector3(0, TerrainGen.WATER_Y, 0)
 	add_child(water_plane)
@@ -192,6 +199,8 @@ func _update_music_ambience(delta, p):
 	var fx = px - 60.0
 	var fz = pz + 140.0
 	if sqrt(fx * fx + fz * fz) < 70.0:
+		want = "forest"
+	if TerrainGen.region_id(px, pz) == "shan":
 		want = "forest"
 	if TerrainGen.is_water(px, pz + 8.0) or TerrainGen.is_water(px, pz - 8.0) or TerrainGen.is_water(px + 8.0, pz) or TerrainGen.is_water(px - 8.0, pz):
 		want = "river"
@@ -339,6 +348,7 @@ func _setup_layout():
 		g.setup(kind, Vector3(x, TerrainGen.height(x, z), z), in_forest)
 		gatherables.append(g)
 		placed_count += 1
+	randomize()
 
 # ----------------------------- chunk streaming ---------------------------
 
@@ -521,6 +531,8 @@ func _check_discoveries(p, delta):
 		var radius = 25.0
 		if bool(loc["hidden"]):
 			radius = 15.0
+		if loc.has("radius"):
+			radius = float(loc["radius"])
 		var dx = p.translation.x - float(loc["pos"][0])
 		var dz = p.translation.z - float(loc["pos"][1])
 		if sqrt(dx * dx + dz * dz) < radius:

@@ -81,7 +81,7 @@ func _add_header(text):
 func _add_mission(mid):
 	var d = MD.DEFS[mid]
 	var panel = PanelContainer.new()
-	panel.add_style_override("panel", UiStyle.panel_style(Color(0.12, 0.11, 0.08, 0.9), 1))
+	panel.add_stylebox_override("panel", UiStyle.panel_style(Color(0.12, 0.11, 0.08, 0.9), 1))
 	list_box.add_child(panel)
 	var vb = VBoxContainer.new()
 	panel.add_child(vb)

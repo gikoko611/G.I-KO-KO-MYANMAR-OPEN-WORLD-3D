@@ -91,10 +91,11 @@ const NPCS = {
 	"ko_mg": {"name": "Ko Mg", "role": "Fuel Vendor", "shop": "fuel", "color": Color(0.7, 0.4, 0.1), "home": [163, 22], "work": [150, 20], "lines": ["Fuel for the long roads!", "Never run dry in the hills.", "My prices are honest."]}
 }
 
+# Optional "radius" overrides the default discovery radius (25 m, 15 m hidden).
 const LOCATIONS = [
 	{"id": "farm", "name": "The Family Farm", "pos": [0, 60], "hidden": false, "reward": 0},
 	{"id": "village", "name": "Myaing Village", "pos": [-110, 30], "hidden": false, "reward": 0},
-	{"id": "town", "name": "Yangon Market Town", "pos": [160, 40], "hidden": false, "reward": 0},
+	{"id": "town", "name": "Riverside Market Town", "pos": [160, 40], "hidden": false, "reward": 0},
 	{"id": "pagoda", "name": "Golden Hill Pagoda", "pos": [120, 158], "hidden": false, "reward": 50},
 	{"id": "river_bridge", "name": "Old River Bridge", "pos": [-160, -84], "hidden": false, "reward": 50},
 	{"id": "lake", "name": "Inle Lake", "pos": [-160, -130], "hidden": false, "reward": 100},
@@ -103,7 +104,13 @@ const LOCATIONS = [
 	{"id": "shrine", "name": "Forest Shrine", "pos": [60, -140], "hidden": true, "reward": 150},
 	{"id": "lake_island", "name": "Island of the Golden Kya", "pos": [-160, -130], "hidden": true, "reward": 200},
 	{"id": "mountain_peak", "name": "Nat Mountain Peak", "pos": [230, 150], "hidden": true, "reward": 300},
-	{"id": "race_track", "name": "Village Race Track", "pos": [-85, -5], "hidden": false, "reward": 50}
+	{"id": "race_track", "name": "Village Race Track", "pos": [-85, -5], "hidden": false, "reward": 50},
+	{"id": "bagan_temples", "name": "Bagan Temple Plains", "pos": [280, 30], "hidden": false, "reward": 200, "radius": 34.0},
+	{"id": "bagan_gold_pagoda", "name": "Golden Bagan Pagoda", "pos": [320, 6], "hidden": false, "reward": 100, "radius": 22.0},
+	{"id": "shan_village", "name": "Shan Hillside Village", "pos": [245, 300], "hidden": false, "reward": 200, "radius": 32.0},
+	{"id": "shan_lake", "name": "Shan Mountain Lake", "pos": [168, 335], "hidden": false, "reward": 150, "radius": 26.0},
+	{"id": "yangon_market", "name": "Yangon Riverside Market", "pos": [-300, 225], "hidden": false, "reward": 200, "radius": 38.0},
+	{"id": "yangon_pagoda", "name": "Great Pagoda of Yangon", "pos": [-300, 300], "hidden": false, "reward": 250, "radius": 36.0}
 ]
 
 const RACES = {

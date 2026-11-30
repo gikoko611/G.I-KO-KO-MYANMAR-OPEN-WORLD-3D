@@ -3,7 +3,7 @@ extends Control
 # vehicles, the mission beacon and discovered locations.
 
 const MAP_PX = 150.0
-const WORLD_HALF = 336.0
+const WORLD_HALF = 480.0
 
 var _tex = null
 var _dirty = true
