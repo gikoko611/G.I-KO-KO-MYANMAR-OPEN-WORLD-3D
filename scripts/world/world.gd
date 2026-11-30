@@ -113,8 +113,8 @@ func _setup_environment():
 	sky.sun_curve = 0.08
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.background_sky = sky
+	env.ambient_light_sky_contribution = 1.0
 	env.ambient_light_energy = 0.7
 	env.fog_enabled = true
 	env.fog_depth_begin = 35.0
