@@ -41,6 +41,7 @@ var n_tree
 var n_color
 
 func _ready():
+	randomize()
 	n_base = OpenSimplexNoise.new()
 	n_base.seed = 1337
 	n_base.octaves = 3
