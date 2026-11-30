@@ -52,10 +52,10 @@ static func button_styles():
 
 static func style_button(b):
 	var st = button_styles()
-	b.add_style_override("normal", st[0])
-	b.add_style_override("hover", st[1])
-	b.add_style_override("pressed", st[2])
-	b.add_style_override("focus", st[1])
+	b.add_stylebox_override("normal", st[0])
+	b.add_stylebox_override("hover", st[1])
+	b.add_stylebox_override("pressed", st[2])
+	b.add_stylebox_override("focus", st[1])
 	b.add_color_override("font_color", TEXT)
 	b.add_color_override("font_color_hover", Color(0.85, 1.0, 0.92))
 	b.add_color_override("font_color_pressed", Color(0.05, 0.05, 0.05))

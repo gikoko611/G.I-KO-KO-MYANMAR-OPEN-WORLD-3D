@@ -22,19 +22,19 @@ func _ready():
 	_btn("About", 490, 352, 300, 56, "_about")
 	_btn("Quit", 490, 418, 300, 56, "_quit")
 	slot_box = PanelContainer.new()
-	slot_box.add_style_override("panel", UiStyle.panel_style())
+	slot_box.add_stylebox_override("panel", UiStyle.panel_style())
 	slot_box.rect_position = Vector2(350, 155)
 	slot_box.rect_min_size = Vector2(580, 440)
 	slot_box.visible = false
 	add_child(slot_box)
 	story_box = PanelContainer.new()
-	story_box.add_style_override("panel", UiStyle.panel_style())
+	story_box.add_stylebox_override("panel", UiStyle.panel_style())
 	story_box.rect_position = Vector2(330, 155)
 	story_box.rect_min_size = Vector2(620, 470)
 	story_box.visible = false
 	add_child(story_box)
 	about_box = PanelContainer.new()
-	about_box.add_style_override("panel", UiStyle.panel_style())
+	about_box.add_stylebox_override("panel", UiStyle.panel_style())
 	about_box.rect_position = Vector2(390, 200)
 	about_box.rect_min_size = Vector2(500, 340)
 	about_box.visible = false

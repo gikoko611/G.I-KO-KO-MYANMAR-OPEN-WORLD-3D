@@ -110,7 +110,7 @@ func _setup_environment():
 	sky.ground_bottom_color = Color(0.2, 0.25, 0.2)
 	sky.ground_horizon_color = Color(0.5, 0.55, 0.45)
 	sky.ground_curve = 0.05
-	sky.sun_curve_size = 0.08
+	sky.sun_curve = 0.08
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky

@@ -114,8 +114,8 @@ func _bar(color, x, y):
 	bg.value = 100.0
 	bg.rect_position = Vector2(x, y)
 	bg.rect_min_size = Vector2(240, 16)
-	bg.add_style_override("bg", UiStyle.bar_style(UiStyle.BAR_BG))
-	bg.add_style_override("fg", UiStyle.bar_style(color))
+	bg.add_stylebox_override("bg", UiStyle.bar_style(UiStyle.BAR_BG))
+	bg.add_stylebox_override("fg", UiStyle.bar_style(color))
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	return bg
@@ -410,7 +410,7 @@ func open_seed_picker(plot_idx):
 		seed_panel = null
 		GameState.ui_open = max(0, GameState.ui_open - 1)
 	seed_panel = Panel.new()
-	seed_panel.add_style_override("panel", UiStyle.panel_style())
+	seed_panel.add_stylebox_override("panel", UiStyle.panel_style())
 	seed_panel.rect_position = Vector2(400, 160)
 	seed_panel.rect_min_size = Vector2(480, 340)
 	add_child(seed_panel)
@@ -510,7 +510,7 @@ func _companion_cmd():
 
 func _on_notify(title, text):
 	var box = PanelContainer.new()
-	box.add_style_override("panel", UiStyle.panel_style(Color(0.08, 0.09, 0.12, 0.92), 8))
+	box.add_stylebox_override("panel", UiStyle.panel_style(Color(0.08, 0.09, 0.12, 0.92), 8))
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notif_box.add_child(box)
 	var vb = VBoxContainer.new()
