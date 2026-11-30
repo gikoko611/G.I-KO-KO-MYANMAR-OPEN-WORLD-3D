@@ -164,6 +164,20 @@ func grass_tuft():
 	mi.material_override = mat(Color(0.3, 0.55, 0.2))
 	return mi
 
+func palm():
+	# Standalone palm: trunk plus six angled fronds.
+	var s = Spatial.new()
+	var trunk = MeshInstance.new()
+	trunk.mesh = palm_trunk_mesh()
+	trunk.material_override = mat(Color(0.5, 0.38, 0.24))
+	part(s, trunk, 0, 2.5, 0)
+	var leaf_c = Color(0.22, 0.5, 0.2)
+	for i in range(6):
+		var a = deg2rad(i * 60.0)
+		var leaf = box(2.4, 0.08, 0.5, leaf_c)
+		part(s, leaf, cos(a) * 1.1, 5.0, -sin(a) * 1.1, -22, i * 60.0, 0)
+	return s
+
 # ------------------------------ structures ------------------------------
 
 func hut(w, d, wall_color, roof_color):
@@ -310,6 +324,45 @@ func beacon():
 	var s = Spatial.new()
 	part(s, cyl(0.1, 0.14, 9.0, Color(0.9, 0.75, 0.2), true), 0, 4.5, 0)
 	part(s, sphere(0.45, Color(1.0, 0.85, 0.3), true), 0, 9.2, 0)
+	return s
+
+# ------------------------- regional landmarks ---------------------------
+
+func temple_ruin(brick):
+	# Bagan-style stepped brick temple: three square tiers, a sikhara spire
+	# and four dark entrance arches.
+	var s = Spatial.new()
+	var dark = brick.darkened(0.2)
+	part(s, box(10.0, 1.2, 10.0, dark), 0, 0.6, 0)
+	part(s, box(8.0, 2.4, 8.0, brick), 0, 2.4, 0)
+	part(s, box(6.0, 2.0, 6.0, brick), 0, 4.6, 0)
+	part(s, box(4.0, 1.6, 4.0, dark), 0, 6.4, 0)
+	part(s, cone(1.6, 3.2, brick), 0, 8.8, 0)
+	part(s, sphere(0.3, Color(0.9, 0.75, 0.25), true), 0, 10.5, 0)
+	for r in [0.0, 90.0, 180.0, 270.0]:
+		var a = deg2rad(r)
+		part(s, box(1.2, 2.0, 0.3, Color(0.12, 0.08, 0.05)), sin(a) * 4.05, 2.2, cos(a) * 4.05, 0, r, 0)
+	return s
+
+func road_slab(w, d, color):
+	var mi = MeshInstance.new()
+	mi.mesh = box_mesh(w, 0.06, d)
+	mi.material_override = mat(color)
+	return mi
+
+func urban_building(floors, color):
+	# Yangon-style narrow shophouse: shop front on the ground floor plus
+	# N upper floors with windows and small balconies.
+	var s = Spatial.new()
+	var fh = 3.0
+	var h = fh * floors
+	part(s, box(8.0, h, 7.0, color), 0, h * 0.5, 0)
+	part(s, box(8.4, 0.3, 7.4, color.darkened(0.35)), 0, h + 0.15, 0)
+	part(s, box(3.0, 2.2, 0.12, Color(0.3, 0.45, 0.5)), 0, 1.3, 3.56)
+	for f in range(1, floors):
+		for x in [-2.4, 0.0, 2.4]:
+			part(s, box(1.2, 1.2, 0.1, Color(0.2, 0.3, 0.4)), x, f * fh + 1.5, 3.55)
+			part(s, box(1.6, 0.08, 0.5, Color(0.35, 0.35, 0.35)), x, f * fh + 0.8, 3.8)
 	return s
 
 # ------------------------------- people ---------------------------------
