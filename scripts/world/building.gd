@@ -20,7 +20,21 @@ func setup(bid):
 	cs.shape = sb
 	cs.translation = Vector3(0, 1.8, 0)
 	add_child(cs)
-	add_child(Props.building_mesh(bid))
+	var visual = Props.building_mesh(bid)
+	add_child(visual)
+	_apply_plank_wall(visual, bid)
+
+func _apply_plank_wall(visual, bid):
+	# The first mesh is the main wall/body in Props.building_mesh. Keep roofs,
+	# doors and windows on their original materials so they remain readable.
+	if bid == "water_tower" or visual.get_child_count() == 0:
+		return
+	var wall = visual.get_child(0)
+	if not (wall is MeshInstance):
+		return
+	var plank = AssetLib.plank_material(Color(0.86, 0.78, 0.66))
+	if plank != null:
+		wall.material_override = plank
 
 func _ready():
 	add_to_group("building")

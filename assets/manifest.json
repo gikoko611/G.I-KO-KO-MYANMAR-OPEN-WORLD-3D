@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "assets": [
+    {"id":"sparse_grass","kind":"terrain","destination":"assets/textures/terrain/grass.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg"},
+    {"id":"red_laterite_soil_stones","kind":"terrain","destination":"assets/textures/terrain/laterite.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_laterite_soil_stones/red_laterite_soil_stones_diff_1k.jpg"},
+    {"id":"brown_mud_leaves_01","kind":"terrain","destination":"assets/textures/terrain/mud.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_diff_1k.jpg"},
+    {"id":"coast_sand_01","kind":"terrain","destination":"assets/textures/terrain/sand.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_diff_1k.jpg"},
+    {"id":"rocky_terrain_02","kind":"terrain","destination":"assets/textures/terrain/rock.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg"},
+    {"id":"bark_willow_02","kind":"prop","destination":"assets/textures/props/bark.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_diff_1k.jpg"},
+    {"id":"weathered_brown_planks","kind":"prop","destination":"assets/textures/props/planks.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg"}
+  ]
+}

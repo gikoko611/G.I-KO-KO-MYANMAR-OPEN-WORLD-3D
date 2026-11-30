@@ -2,13 +2,23 @@ extends MeshInstance
 # One streamed terrain chunk: heightmap mesh with vertex colors, trimesh
 # collision and MultiMesh-scattered props.
 
+var _origin = Vector3.ZERO
+var _using_textures = false
+
 func setup(cx, cz):
-	var origin = Vector3(cx * TerrainGen.CHUNK, 0, cz * TerrainGen.CHUNK)
-	_build_mesh(origin)
+	_origin = Vector3(cx * TerrainGen.CHUNK, 0, cz * TerrainGen.CHUNK)
+	_build_mesh(_origin)
 	_build_collision()
-	_scatter(origin)
+	_scatter(_origin)
+	if not Events.is_connected("settings_changed", self, "_on_settings_changed"):
+		Events.connect("settings_changed", self, "_on_settings_changed")
 
 func _build_mesh(origin):
+	var terrain_material = null
+	if GameState.terrain_textures_enabled():
+		terrain_material = AssetLib.terrain_material()
+	_using_textures = terrain_material != null
+
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var g = TerrainGen.GRID
@@ -20,7 +30,11 @@ func _build_mesh(origin):
 			var wx = origin.x + lx
 			var wz = origin.z + lz
 			var h = TerrainGen.height(wx, wz)
-			st.add_color(TerrainGen.color_at(wx, wz, h))
+			st.add_uv(Vector2(wx, wz) * 0.075)
+			if _using_textures:
+				st.add_color(TerrainGen.texture_weights(wx, wz, h))
+			else:
+				st.add_color(TerrainGen.color_at(wx, wz, h))
 			st.add_vertex(Vector3(lx, h, lz))
 	for j in range(g):
 		for i in range(g):
@@ -36,6 +50,12 @@ func _build_mesh(origin):
 			st.add_index(d)
 	st.generate_normals()
 	mesh = st.commit()
+	material_override = terrain_material if _using_textures else null
+
+func _on_settings_changed():
+	# Geometry and collision do not change, only colour/weight vertex data and
+	# the material. Rebuilding this tiny 13x13 mesh keeps preset switching safe.
+	_build_mesh(_origin)
 
 func _build_collision():
 	var shape = mesh.create_trimesh_shape()
@@ -89,15 +109,18 @@ func _trunk_canopy(trunk_m, canopy_m, spots, trunk_c, canopy_c, canopy_y):
 		var sc = rand_range(0.8, 1.25)
 		trunks.append(Transform(Basis(Vector3(sc, sc, sc)), Vector3(p[0], p[1] + 2.0 * sc, p[2])))
 		canopies.append(Transform(Basis(Vector3(sc, sc, sc)), Vector3(p[0], p[1] + canopy_y, p[2])))
-	_multimesh(trunk_m, Props.mat(trunk_c), trunks)
+	var trunk_material = AssetLib.bark_material(trunk_c)
+	if trunk_material == null:
+		trunk_material = Props.mat(trunk_c)
+	_multimesh(trunk_m, trunk_material, trunks)
 	_multimesh(canopy_m, Props.mat(canopy_c), canopies)
 
-func _multimesh(mesh, material, transforms):
+func _multimesh(source_mesh, material, transforms):
 	if transforms.size() == 0:
 		return
 	var mm = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = mesh
+	mm.mesh = source_mesh
 	mm.instance_count = transforms.size()
 	for i in range(transforms.size()):
 		mm.set_instance_transform(i, transforms[i])
