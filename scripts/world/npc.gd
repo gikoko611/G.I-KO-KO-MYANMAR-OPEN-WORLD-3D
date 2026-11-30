@@ -1,5 +1,7 @@
 extends KinematicBody
 # Villager: walks a daily schedule between home and work, can be talked to.
+# Regional streaming can provide a definition directly so distant NPC data
+# does not have to remain active in the main world layout.
 
 var npc_id = ""
 var def = {}
@@ -16,10 +18,21 @@ func setup(id, trader=false):
 	npc_id = id
 	is_trader = trader
 	def = ItemDB.npc(id)
-	var hp = ItemDB.npc_pos(id, "home")
-	var wp = ItemDB.npc_pos(id, "work")
-	home = Vector3(hp[0], TerrainGen.height(hp[0], hp[1]), hp[1])
-	work = Vector3(wp[0], TerrainGen.height(wp[0], wp[1]), wp[1])
+	_finish_setup()
+
+func setup_definition(id, definition, trader=false):
+	# Used by RegionStream. The same dialogue, shop and schedule systems are
+	# retained, while the NPC is freed together with its distant region.
+	npc_id = id
+	is_trader = trader
+	def = definition.duplicate(true)
+	_finish_setup()
+
+func _finish_setup():
+	var hp = def.get("home", [0, 0])
+	var wp = def.get("work", hp)
+	home = Vector3(float(hp[0]), TerrainGen.height(float(hp[0]), float(hp[1])), float(hp[1]))
+	work = Vector3(float(wp[0]), TerrainGen.height(float(wp[0]), float(wp[1])), float(wp[1]))
 	translation = home
 	move_target = work
 	var cs = CollisionShape.new()
