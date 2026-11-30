@@ -49,10 +49,17 @@ func _build_overwrite_dialog():
 	overwrite_dialog = ConfirmationDialog.new()
 	overwrite_dialog.window_title = "Replace saved game?"
 	overwrite_dialog.dialog_text = "This save slot already contains a game. This cannot be undone."
-	overwrite_dialog.rect_min_size = Vector2(540, 220)
+	overwrite_dialog.dialog_autowrap = true
+	overwrite_dialog.rect_min_size = Vector2(540, 240)
 	add_child(overwrite_dialog)
-	overwrite_dialog.get_ok().text = "Overwrite and Start"
-	overwrite_dialog.get_cancel().text = "Keep Save"
+	var ok = overwrite_dialog.get_ok()
+	ok.text = "Overwrite and Start"
+	ok.rect_min_size = Vector2(220, 56)
+	UiStyle.style_button(ok)
+	var cancel = overwrite_dialog.get_cancel()
+	cancel.text = "Keep Save"
+	cancel.rect_min_size = Vector2(180, 56)
+	UiStyle.style_button(cancel)
 	overwrite_dialog.connect("confirmed", self, "_confirm_overwrite")
 
 func _font(size):
@@ -223,7 +230,7 @@ func _pick_story(sid):
 	if SaveMgr.has_save(selected_slot):
 		AudioSynth.play("click")
 		overwrite_dialog.dialog_text = "Slot " + str(selected_slot) + " already contains a saved game. Overwrite it and start " + str(ItemDB.STORIES[pending_story]["name"]) + "? This cannot be undone."
-		overwrite_dialog.popup_centered(Vector2(540, 220))
+		overwrite_dialog.popup_centered(Vector2(540, 240))
 		return
 	_start_new_game(pending_story)
 

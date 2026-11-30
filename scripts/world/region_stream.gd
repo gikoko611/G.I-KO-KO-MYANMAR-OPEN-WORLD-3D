@@ -14,8 +14,11 @@ const REGIONS = {
 	"yangon": {"center": Vector2(-300, 225), "builder": "_build_yangon"}
 }
 
+# Home/work points are kept on open ground: temples and shophouses are
+# mesh-only (no collision), so a point inside their footprint would leave the
+# NPC standing inside the walls.
 const BAGAN_NPCS = {
-	"bagan_caretaker": {"name": "U Htun", "role": "Temple Caretaker", "shop": "", "color": Color(0.72, 0.42, 0.16), "home": [274, 43], "work": [284, 30], "lines": ["These temples have watched the plain for centuries.", "Walk gently among the old brick shrines.", "The golden pagoda catches the last light of every sunset."]},
+	"bagan_caretaker": {"name": "U Htun", "role": "Temple Caretaker", "shop": "", "color": Color(0.72, 0.42, 0.16), "home": [274, 44], "work": [288, 38], "lines": ["These temples have watched the plain for centuries.", "Walk gently among the old brick shrines.", "The golden pagoda catches the last light of every sunset."]},
 	"bagan_trader": {"name": "Ma Nyein", "role": "Bagan Market Trader", "shop": "market", "color": Color(0.66, 0.25, 0.18), "home": [244, 16], "work": [252, 25], "lines": ["Travellers need food for the long road.", "I buy crops carried here from every village.", "Trade before the heat settles over the plain."]}
 }
 
@@ -25,8 +28,8 @@ const SHAN_NPCS = {
 }
 
 const YANGON_NPCS = {
-	"yangon_vendor": {"name": "Daw Nilar", "role": "Riverside Vendor", "shop": "market", "color": Color(0.26, 0.42, 0.72), "home": [-335, 211], "work": [-316, 222], "lines": ["Fresh goods arrive at the jetty every morning.", "The city pays well for a farmer's best harvest.", "Keep your money close when the market is crowded."]},
-	"yangon_mechanic": {"name": "Ko Aung", "role": "City Mechanic", "shop": "vehicle", "color": Color(0.33, 0.36, 0.40), "home": [-268, 250], "work": [-278, 240], "lines": ["Long roads punish a machine that is not maintained.", "I can find transport for city or countryside.", "Check your fuel before you leave Yangon."]}
+	"yangon_vendor": {"name": "Daw Nilar", "role": "Riverside Vendor", "shop": "market", "color": Color(0.26, 0.42, 0.72), "home": [-335, 212], "work": [-315, 223], "lines": ["Fresh goods arrive at the jetty every morning.", "The city pays well for a farmer's best harvest.", "Keep your money close when the market is crowded."]},
+	"yangon_mechanic": {"name": "Ko Aung", "role": "City Mechanic", "shop": "vehicle", "color": Color(0.33, 0.36, 0.40), "home": [-266, 236], "work": [-278, 236], "lines": ["Long roads punish a machine that is not maintained.", "I can find transport for city or countryside.", "Check your fuel before you leave Yangon."]}
 }
 
 var loaded = {}
